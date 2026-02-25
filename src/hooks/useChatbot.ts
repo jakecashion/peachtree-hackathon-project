@@ -9,26 +9,9 @@ const useChatbot = () => {
     setMessages((prev) => [...prev, { text: message, sender: "user" }]);
 
     try {
-      const response = await axios.post(
-        "https://api.openai.com/v1/chat/completions",
-        {
-          model: "gpt-4o",
-          messages: [
-            {
-              role: "user",
-              content: message,
-            },
-          ],
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${import.meta.env.VITE_OPENAI_API_KEY}`,
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const response = await axios.post("/api/chat", { message });
 
-      const botMessage = response.data.choices[0].message.content;
+      const botMessage = response.data.reply;
       setMessages((prev) => [...prev, { text: botMessage, sender: "bot" }]);
       return botMessage;
     } catch (error) {
@@ -41,7 +24,7 @@ const useChatbot = () => {
     setMessages((prev) => [...prev, msg]);
   };
 
-  return { messages, sendMessage, addMessage }; // ✅ keep returning everything
+  return { messages, sendMessage, addMessage };
 };
 
 export default useChatbot;
