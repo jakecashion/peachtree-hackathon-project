@@ -1,20 +1,12 @@
 import axios from "axios";
 import { useState } from "react";
-
-interface Message {
-  text: string;
-  sender: "user" | "bot";
-}
+import { Message } from "../types";
 
 const useChatbot = () => {
   const [messages, setMessages] = useState<Message[]>([]);
 
   const sendMessage = async (message: string): Promise<string | null> => {
-    const newMessages: Message[] = [
-      ...messages,
-      { text: message, sender: "user" },
-    ];
-    setMessages(newMessages);
+    setMessages((prev) => [...prev, { text: message, sender: "user" }]);
 
     try {
       const response = await axios.post(
@@ -37,11 +29,11 @@ const useChatbot = () => {
       );
 
       const botMessage = response.data.choices[0].message.content;
-      setMessages([...newMessages, { text: botMessage, sender: "bot" }]);
-      return botMessage; // ✅ added this line
+      setMessages((prev) => [...prev, { text: botMessage, sender: "bot" }]);
+      return botMessage;
     } catch (error) {
       console.error("Error fetching Clippy's Response: ", error);
-      return null; // ✅ added this too
+      return null;
     }
   };
 

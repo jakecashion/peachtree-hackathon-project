@@ -4,14 +4,8 @@ import Markdown from 'react-markdown';
 import useChatScroll from '../hooks/useChatScroll';
 import useChatbot from '../hooks/useChatbot';
 import { generate } from '@pdfme/generator';
-import { pdfTemplate } from '../pdf/template'; // adjust path if needed
-
-
-
-interface Message {
-  text: string;
-  sender: 'user' | 'bot';
-}
+import { pdfTemplate } from '../pdf/template';
+import { Message } from '../types';
 
 const questions = [
   {
@@ -85,7 +79,6 @@ const ChatComponent: React.FunctionComponent = () => {
       }
     }
   }, []);
-  const [pdfUrl, setPdfUrl] = React.useState<string | null>(null);
   const generatePdfFromText = async (fullText: string) => {
     const inputs = [{
       header: `${answers.name} - Cover Letter`,
